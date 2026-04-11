@@ -1,22 +1,24 @@
+import { startScanner } from './services/scanner.js';
 import express from 'express';
+import 'dotenv/config';
+import { runMigrations } from './migrations.js';
+import subscriptionRoutes from './routes/subscriptions.js';
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// Дозволяємо серверу читати JSON з тіла запиту
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Перший маршрут — просто відповідає "Привіт"
-app.get('/', (req, res) => {
-  res.json({ message: 'Сервер працює!' });
-});
+app.use('/api', subscriptionRoutes);
 
-app.get('/hello', (req, res) => {
-  res.json({ message: 'Привіт від мого першого API!' });
-});
-
-// Запускаємо сервер
-app.listen(PORT, () => {
-  console.log(`Сервер запущено на http://localhost:${PORT}`);
+runMigrations().then(() => {
+  startScanner();
+  app.listen(PORT, () => {
+    console.log(`Сервер запущено на http://localhost:${PORT}`);
+  });
+}).catch(err => {
+  console.error('Помилка міграцій:', err);
+  process.exit(1);
 });
 
