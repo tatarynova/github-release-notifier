@@ -62,13 +62,13 @@ npm test
 
 ## Структура проєкту
 
-src/
-├── index.js — точка входу
-├── db.js — підключення до БД
-├── migrations.js — міграції
-├── routes/
-│ └── subscriptions.js — маршрути API
-└── services/
-├── github.js — GitHub API
-├── mailer.js — відправка email
-└── scanner.js — перевірка релізів
+    src/
+    ├── index.js            — точка входу
+    ├── db.js               — підключення до БД
+    ├── migrations.js       — міграції
+    ├── routes/
+    │ └── subscriptions.js  — маршрути API
+    └── services/
+        ├── github.js       — GitHub API
+        ├── mailer.js       — відправка email
+        └── scanner.js      — перевірка релізів
