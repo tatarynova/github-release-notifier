@@ -1,74 +1,79 @@
 # GitHub Release Notifier
 
-API сервіс для підписки на email-сповіщення про нові релізи GitHub репозиторіїв.
+An API service that lets users subscribe to email notifications about new releases of GitHub repositories.
 
-## Як це працює
+## How it works
 
-1. Користувач підписується на репозиторій через `POST /api/subscribe`
-2. Сервіс перевіряє існування репозиторію через GitHub API
-3. На email надсилається лист з підтвердженням
-4. Користувач підтверджує підписку кліком на посилання
-5. Сервіс кожні 10 хвилин перевіряє нові релізи
-6. При новому релізі — надсилає email всім підписникам
+1. The user subscribes to a repository via `POST /api/subscribe`
+2. The service checks that the repository exists using the GitHub API
+3. A confirmation email is sent to the user
+4. The user confirms the subscription by clicking the link in the email
+5. The service checks for new releases every 10 minutes
+6. When a new release is published, an email is sent to all subscribers
 
-## Технології
+## Tech stack
 
-- **Node.js** + **Express** — сервер
-- **PostgreSQL** — база даних
-- **Nodemailer** — відправка email
-- **node-cron** — планувальник задач
-- **Docker** — контейнеризація
-- **Jest** — тести
+- **Node.js** + **Express** — server
+- **PostgreSQL** — database
+- **Nodemailer** — sending emails
+- **node-cron** — task scheduler
+- **Docker** — containerisation
+- **Jest** — testing
 
-## Запуск через Docker
+## Running with Docker
 
 ```bash
 docker-compose up --build
 ```
 
-Сервіс буде доступний на `http://localhost:3000`
+The service will be available at `http://localhost:3000`
 
-## Запуск локально
+## Running locally
 
 ```bash
 npm install
 npm start
 ```
 
-## Змінні середовища
+## Environment variables
 
-Створи файл `.env`:
+Create a `.env` file:
+
+```env
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/github_notifier
 GITHUB_TOKEN=your_github_token
 PORT=3000
 EMAIL_USER=your_mailtrap_user
 EMAIL_PASS=your_mailtrap_pass
 EMAIL_FROM=noreply@github-notifier.com
+```
 
 ## API
 
-| Метод | URL                       | Опис                       |
-| ----- | ------------------------- | -------------------------- |
-| POST  | /api/subscribe            | Підписатись на репозиторій |
-| GET   | /api/confirm/:token       | Підтвердити підписку       |
-| GET   | /api/unsubscribe/:token   | Відписатись                |
-| GET   | /api/subscriptions?email= | Список підписок            |
+| Method | URL                       | Description                  |
+| ------ | ------------------------- | ---------------------------- |
+| POST   | /api/subscribe            | Subscribe to a repository    |
+| GET    | /api/confirm/:token       | Confirm a subscription       |
+| GET    | /api/unsubscribe/:token   | Unsubscribe                  |
+| GET    | /api/subscriptions?email= | List subscriptions for email |
 
-## Тести
+## Tests
 
 ```bash
 npm test
 ```
 
-## Структура проєкту
+## Project structure
 
-    src/
-    ├── index.js            — точка входу
-    ├── db.js               — підключення до БД
-    ├── migrations.js       — міграції
-    ├── routes/
-    │ └── subscriptions.js  — маршрути API
-    └── services/
-        ├── github.js       — GitHub API
-        ├── mailer.js       — відправка email
-        └── scanner.js      — перевірка релізів
+```
+src/
+├── index.js              — entry point
+├── db.js                 — database connection
+├── migrations.js         — database migrations
+├── routes/
+│   └── subscriptions.js  — API routes
+└── services/
+    ├── github.js         — GitHub API client
+    ├── mailer.js         — email sending
+    └── scanner.js        — release checker
+```
